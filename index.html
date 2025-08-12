@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malspuh Payment Gateway</title>
+    <style>
+        /* CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Container Styling */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Header Styling */
+        .header {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Payment Methods Styling */
+        .payment-methods {
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            border-radius: 3px;
+        }
+
+        .method {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #ddd;
+        }
+
+        .method-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .method-icon i {
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .method-info {
+            flex: 1;
+        }
+
+        .method-name {
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 5px;
+        }
+
+        .method-number {
+            font-size: 0.9rem;
+            color: #666;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* QRIS Section */
+        .qris-section {
+            padding: 0 30px 30px;
+        }
+
+        .qris-container {
+            text-align: center;
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid #eee;
+        }
+
+        .qris-image {
+            max-width: 250px;
+            margin: 0 auto 15px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .qris-image.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .qris-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .qris-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            padding: 10px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .download-btn {
+            background: linear-gradient(to right, #4a00e0, #8e2de2);
+            color: white;
+        }
+
+        .view-btn {
+            background: white;
+            color: #4a00e0;
+            border: 1px solid #4a00e0;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .method {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .method-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .qris-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <span>M</span>
+            </div>
+            <h1>Malspuh Payment</h1>
+            <p>Lakukan pembayaran dengan metode yang tersedia</p>
+        </div>
+        
+        <div class="payment-methods">
+            <h2 class="section-title">Transfer Bank & E-Wallet</h2>
+            
+            <div class="method">
+                <div class="method-icon">
+                    <i class="fab fa-google-pay"></i>
+                </div>
+                <div class="method-info">
+                    <div class="method-name">DANA</div>
+                    <div class="method-number">085773073670</div>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('085773073670')">Salin</button>
+            </div>
+            
+            <div class="method">
+                <div class="method-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="method-info">
+                    <div class="method-name">GOPAY</div>
+                    <div class="method-number">085773073670</div>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('085773073670')">Salin</button>
+            </div>
+            
+            <div class="method">
+                <div class="method-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="method-info">
+                    <div class="method-name">OVO</div>
+                    <div class="method-number">085773073670</div>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('085773073670')">Salin</button>
+            </div>
+        </div>
+        
+        <div class="qris-section">
+            <h2 class="section-title">QRIS Payment</h2>
+            <div class="qris-container">
+                <div class="qris-image" id="qrisImage">
+                    <img src="https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680" alt="QRIS Malspuh">
+                </div>
+                <p>Klik "Lihat" untuk menampilkan QRIS atau "Unduh" untuk menyimpannya</p>
+                <div class="qris-actions">
+                    <button class="action-btn download-btn" onclick="downloadQRIS()">Unduh QRIS</button>
+                    <button class="action-btn view-btn" onclick="toggleQRIS()">Lihat QRIS</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 Malspuh Payment Gateway. Semua hak dilindungi.</p>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor berhasil disalin: ' + text);
+            }).catch(err => {
+                console.error('Gagal menyalin: ', err);
+            });
+        }
+        
+        // Fungsi untuk menampilkan/sembunyikan QRIS
+        function toggleQRIS() {
+            const qrisImage = document.getElementById('qrisImage');
+            qrisImage.classList.toggle('active');
+            
+            const viewBtn = document.querySelector('.view-btn');
+            if (qrisImage.classList.contains('active')) {
+                viewBtn.textContent = 'Sembunyikan QRIS';
+            } else {
+                viewBtn.textContent = 'Lihat QRIS';
+            }
+        }
+        
+        // Fungsi untuk mengunduh QRIS
+        function downloadQRIS() {
+            const link = document.createElement('a');
+            link.href = 'https://ik.imagekit.io/0wwtcmjp9/QRIS.png?updatedAt=1754993494680';
+            link.download = 'QRIS-Malspuh.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
+</body>
+  </html>
